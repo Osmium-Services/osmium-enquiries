@@ -1,0 +1,55 @@
+<?php $e = static fn($v) => \htmlspecialchars((string) $v); ?>
+<div class="d-flex justify-content-between align-items-center py-3 mb-4">
+    <h4 class="mb-0">
+        Enquiries Settings
+    </h4>
+    <button type="submit" form="settings-form" class="btn btn-primary">
+        <i class="bx bx-save me-1"></i> Save Settings
+    </button>
+</div>
+
+<?php if ($admin['settingsSaved']): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        Settings saved.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<?php endif; ?>
+
+<?php if ($admin['settingsError'] ?? false): ?>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <?= $e($admin['settingsError']) ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<?php endif; ?>
+
+<form method="POST" action="<?= $admin['basePath'] ?>settings/enquiries/" id="settings-form">
+    <input type="hidden" name="token" value="<?= $template['formToken'] ?? '' ?>">
+    <div class="row justify-content-center">
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header"><h5 class="mb-0"><i class="bx bx-envelope me-2"></i>Contact forms</h5></div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="form_page" class="form-label fw-semibold">Contact page</label>
+                        <input type="text" class="form-control" id="form_page" name="form_page" value="<?= $e($admin['enquirySettings']['formPage']) ?>">
+                        <div class="form-text">Where a visitor is sent back to when a message is refused.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="thank_you_page" class="form-label fw-semibold">Thank-you page</label>
+                        <input type="text" class="form-control" id="thank_you_page" name="thank_you_page" value="<?= $e($admin['enquirySettings']['thankYouPage']) ?>">
+                    </div>
+                    <div class="mb-3">
+                        <label for="blocked_email_text" class="form-label fw-semibold">Blocked email text</label>
+                        <input type="text" class="form-control" id="blocked_email_text" name="blocked_email_text" value="<?= $e($admin['enquirySettings']['blockedEmailText']) ?>">
+                        <div class="form-text">Refuse senders whose email address contains any of these, separated by commas. For example your own domain, which spammers often fake.</div>
+                    </div>
+                    <div>
+                        <label for="form_titles" class="form-label fw-semibold">Form titles</label>
+                        <textarea class="form-control" id="form_titles" name="form_titles" rows="3"><?= $e($admin['enquirySettings']['formTitles']) ?></textarea>
+                        <div class="form-text">Optional. One per line as <code>key = Title</code>. A form with a hidden field <code>form</code> set to that key uses the title in its email.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

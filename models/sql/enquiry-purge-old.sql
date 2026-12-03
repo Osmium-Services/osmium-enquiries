@@ -1,0 +1,1 @@
+DELETE FROM {TABLE} WHERE created_at < NOW() - INTERVAL 30 DAY

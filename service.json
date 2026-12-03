@@ -1,0 +1,72 @@
+{
+    "id": "osmium-enquiries",
+    "name": "Osmium Enquiries",
+    "version": "0.1.0",
+    "description": "Emails what visitors send through a site's contact forms, and keeps a copy in admin for 30 days only when that email fails",
+    "category": "content",
+    "author": {
+        "name": "Gavin Cox"
+    },
+    "license": "proprietary",
+
+    "requires": {
+        "osmium": ">=2.4.0",
+        "php": ">=8.1",
+        "services": []
+    },
+
+    "autoload": [
+        "models"
+    ],
+
+    "migrations": "migrations/",
+
+    "admin": {
+        "menu": {
+            "section": "Content",
+            "items": [
+                {
+                    "id": "enquiries",
+                    "label": "Enquiries",
+                    "icon": "bx bx-envelope",
+                    "color": "#20c997",
+                    "placement": "group",
+                    "group": "content",
+                    "order": 70,
+                    "route": "admin/enquiries",
+                    "activePattern": "admin/enquiries*",
+                    "role": null
+                }
+            ]
+        },
+        "routes": {
+            "admin/enquiries": {
+                "controller": "controllers/EnquiriesController.php",
+                "class": "Osmium\\Services\\Enquiries\\Controllers\\EnquiriesController",
+                "method": "index",
+                "title": "Enquiries"
+            },
+            "admin/enquiries/action": {
+                "controller": "controllers/EnquiriesController.php",
+                "class": "Osmium\\Services\\Enquiries\\Controllers\\EnquiriesController",
+                "method": "action"
+            },
+            "admin/settings/enquiries": {
+                "controller": "controllers/EnquiriesSettingsController.php",
+                "class": "Osmium\\Services\\Enquiries\\Controllers\\EnquiriesSettingsController",
+                "method": "index",
+                "title": "Enquiries Settings"
+            }
+        }
+    },
+
+    "api": {
+        "routes": {
+            "api/enquiries": "controllers/submit.php"
+        }
+    },
+
+    "setup": {
+        "postInstallNote": "Point a theme's contact form (fields name, email, message, optionally subject and a hidden form key, plus token and the zip honeypot) at /api/enquiries/ and print the form.widget output for the form name 'contact' inside it. Set the contact page, thank-you page and any blocked email text under Content > Enquiries > Settings. Enquiries are emailed to the company enquiry recipients on a live site (the admin email elsewhere). A copy is kept in admin only when that email fails, and is removed for good after 30 days."
+    }
+}

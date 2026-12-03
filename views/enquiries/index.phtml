@@ -1,0 +1,22 @@
+<?php
+
+use Osmium\Modules\Admin\Core\ListView;
+
+?>
+<div class="d-flex justify-content-between align-items-center py-3 mb-4">
+    <h4 class="mb-0">
+        Enquiries
+    </h4>
+    <?php if ($admin['isAdmin']): ?>
+    <a href="<?= $admin['basePath'] ?>settings/enquiries/" class="btn btn-outline-secondary">
+        <i class="bx bx-cog me-1"></i> Settings
+    </a>
+    <?php endif; ?>
+</div>
+
+<?= ListView::render($admin['lists']['active'], $admin['enquiries'], [
+    'adminUrl' => $adminUrl,
+    'isAdmin' => $admin['isAdmin'],
+]) ?>
+
+<script src="/assets/admin/js/list-view.js<?= $adminAssetVersion('/assets/admin/js/list-view.js') ?>"></script>
