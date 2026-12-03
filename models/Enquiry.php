@@ -40,6 +40,14 @@ class Enquiry extends Model
         return $this->database->prepare(sql: $this->loadSqlFile('enquiry-list.sql'), bindings: [])->resultset();
     }
 
+    /** How many kept enquiries are under 30 days old, counted without removing the older ones */
+    public function countRecent(): int
+    {
+        $row = $this->database->prepare(sql: $this->loadSqlFile('enquiry-count-recent.sql'), bindings: [])->single();
+
+        return (int) ($row['total'] ?? 0);
+    }
+
     /** @return array<string, mixed>|null */
     public function getById(int $id): ?array
     {

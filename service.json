@@ -1,7 +1,7 @@
 {
     "id": "osmium-enquiries",
     "name": "Osmium Enquiries",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Emails what visitors send through a site's contact forms, and keeps a copy in admin for 30 days only when that email fails",
     "category": "content",
     "author": {
@@ -20,6 +20,12 @@
     ],
 
     "migrations": "migrations/",
+
+    "hooks": {
+        "admin.status_icons": [
+            "Osmium\\Services\\Enquiries\\Models\\EnquiryStatusIcon::icons"
+        ]
+    },
 
     "admin": {
         "menu": {

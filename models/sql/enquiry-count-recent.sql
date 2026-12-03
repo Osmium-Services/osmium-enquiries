@@ -1,0 +1,1 @@
+SELECT COUNT(*) AS total FROM {TABLE} WHERE created_at >= NOW() - INTERVAL 30 DAY

@@ -10,6 +10,8 @@ page: admin/enquiries
 
 Only messages whose email **could not be sent** are listed. If a message was emailed, it is not kept.
 
+While any are listed, admins see a pulsing amber envelope in the top bar. Press it to come here.
+
 1. Reply to the sender using their email address.
 2. Use **Delete** on its row. This removes it for good.
 
