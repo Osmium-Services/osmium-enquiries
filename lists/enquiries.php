@@ -23,7 +23,11 @@ return [
                 'small' => true,
                 'nowrap' => true,
                 'sortKey' => 'created_at',
-                'format' => fn(string $value): string => \date('j M Y, g:ia', \strtotime($value)),
+                'format' => static function (string $value): string {
+                    $receivedAt = \strtotime($value);
+
+                    return $receivedAt === false ? '' : \date('j M Y, g:ia', $receivedAt);
+                },
             ],
             ['key' => 'name', 'label' => 'Name', 'type' => 'text', 'strong' => true],
             [

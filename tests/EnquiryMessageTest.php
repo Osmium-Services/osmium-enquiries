@@ -17,7 +17,7 @@ final class EnquiryMessageTest extends TestCase
 {
     /**
      * @param array<string, mixed> $over
-     * @return array<string, mixed>
+     * @return array{title: string, name: string, email: string, subject: string, message: string}
      */
     private function enquiry(array $over = []): array
     {

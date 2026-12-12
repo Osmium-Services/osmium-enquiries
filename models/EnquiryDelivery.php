@@ -16,6 +16,7 @@ class EnquiryDelivery
      * Who gets the email. Test submissions from local and staging must never reach the business's inboxes, so
      * anywhere but live goes to the admin email.
      *
+     * @param \Osmium\Core\Config|\stdClass $config
      * @return array<int, array{email: string, name: string}>
      */
     public static function recipients(object $config, string $companyEmail): array
