@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Osmium\Services\Enquiries\Controllers;
 
+use Osmium\Core\Library\OsmiumPDO;
 use Osmium\Modules\Admin\Core\AdminController;
 use Osmium\Services\Enquiries\Models\Enquiry;
 
@@ -18,7 +19,7 @@ class EnquiriesController extends AdminController
 {
     public function index(): void
     {
-        $model = new Enquiry($this->osmium->dataSource);
+        $model = new Enquiry($this->database());
         $model->purgeOld();
 
         $this->data['admin']['lists'] = require __DIR__ . '/../lists/enquiries.php';
@@ -48,12 +49,23 @@ class EnquiriesController extends AdminController
 
     private function delete(int $id): void
     {
-        $model = new Enquiry($this->osmium->dataSource);
+        $model = new Enquiry($this->database());
         $enquiry = $model->getById($id);
         if (!$enquiry) $this->admin->jsonError('Enquiry not found');
 
         $model->delete($id);
         $this->admin->model->changelog->log(description: "Deleted enquiry {$id}", recordType: 'enquiry', recordId: $id); // No name: the log outlives the 30 days
         $this->admin->jsonSuccess(['success' => true, 'id' => $id]);
+    }
+
+    private function database(): OsmiumPDO
+    {
+        $database = $this->osmium->dataSource;
+        $isMissing = $database === null;
+        if ($isMissing) {
+            throw new \LogicException('Database is not available.');
+        }
+
+        return $database;
     }
 }
