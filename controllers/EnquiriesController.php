@@ -28,7 +28,7 @@ class EnquiriesController extends AdminController
         $this->setView('enquiries/index.phtml');
     }
 
-    public function action()
+    public function action(): void
     {
         \header('Content-Type: application/json');
 

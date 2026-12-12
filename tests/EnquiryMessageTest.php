@@ -15,6 +15,10 @@ require_once __DIR__ . '/../models/EnquirySettings.php';
 
 final class EnquiryMessageTest extends TestCase
 {
+    /**
+     * @param array<string, mixed> $over
+     * @return array<string, mixed>
+     */
     private function enquiry(array $over = []): array
     {
         return EnquiryMessage::clean($over + ['name' => 'Sam', 'email' => 'Sam@Example.com', 'message' => 'Hello'], 'selling = New Selling Enquiry');
