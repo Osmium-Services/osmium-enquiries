@@ -49,6 +49,6 @@ class EnquiryDelivery
             return false;
         }
 
-        return ($result['success'] ?? false) === true;
+        return $result['success'] === true;
     }
 }
